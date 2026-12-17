@@ -1,0 +1,3707 @@
+/* =====================================================
+   WB POULTRY CARE
+   PREMIUM DARK EMERALD WEBSITE DESIGN
+===================================================== */
+
+/* GOOGLE FONT */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   1. GLOBAL VARIABLES
+===================================================== */
+
+:root {
+  --bg-main: #061a13;
+  --bg-dark: #04120d;
+  --bg-secondary: #0a241a;
+  --bg-card: #102b20;
+  --bg-card-light: #153629;
+
+  --emerald: #19b77a;
+  --emerald-light: #53e4ad;
+  --emerald-dark: #08764c;
+
+  --gold: #d9c477;
+  --gold-light: #f0dfa0;
+
+  --text-white: #f1f5f1;
+  --text-light: #c1d0c6;
+  --text-muted: #91a69a;
+
+  --border: rgba(220, 245, 230, 0.13);
+
+  --zone-green: #55e49b;
+  --zone-yellow: #e9cd61;
+  --zone-orange: #f0a15b;
+  --zone-red: #ed6474;
+}
+
+
+/* =====================================================
+   2. GLOBAL RESET
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+
+  background: var(--bg-main);
+  color: var(--text-white);
+
+  min-width: 320px;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--emerald);
+  color: white;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 78% 8%,
+      rgba(23, 112, 76, 0.17),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #071b13,
+      #04140e 65%,
+      #0a2118
+    );
+}
+
+
+/* =====================================================
+   3. NAVIGATION BAR
+===================================================== */
+
+.navbar {
+  width: min(1320px, calc(100% - 70px));
+
+  min-height: 82px;
+
+  margin: 18px auto 0;
+  padding: 12px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 12px;
+
+  z-index: 1000;
+
+  border: 1px solid rgba(220, 245, 230, 0.19);
+  border-radius: 19px;
+
+  background: rgba(15, 40, 29, 0.82);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  transition: 0.3s ease;
+}
+
+.navbar:hover {
+  border-color: rgba(83, 228, 173, 0.3);
+}
+
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 13px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--gold);
+
+  background:
+    linear-gradient(
+      145deg,
+      #194a35,
+      #0c251a
+    );
+
+  border: 1px solid rgba(217, 196, 119, 0.45);
+
+  box-shadow:
+    0 0 20px rgba(217, 196, 119, 0.09),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.brand-text h2 {
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 20px;
+  font-weight: 800;
+
+  letter-spacing: -0.5px;
+
+  color: var(--gold-light);
+}
+
+.brand-text span {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 1.4px;
+
+  color: #bdcfc2;
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 34px;
+}
+
+.nav-links a {
+  position: relative;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #e2ebe5;
+
+  transition: 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--gold);
+
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* LOGIN BUTTON */
+
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 12px 27px;
+
+  border-radius: 30px;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  background:
+    linear-gradient(
+      120deg,
+      #087b50,
+      #19bd82
+    );
+
+  border: 1px solid #6ce9b6;
+
+  box-shadow:
+    0 0 22px rgba(25, 183, 122, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.2);
+
+  transition: 0.3s ease;
+}
+
+.nav-login:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 28px rgba(25, 183, 122, 0.35);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+
+  background: none;
+  border: none;
+
+  color: white;
+
+  padding: 5px;
+}
+
+
+/* =====================================================
+   4. HERO SECTION
+===================================================== */
+
+.hero-section {
+  width: min(1320px, calc(100% - 70px));
+
+  min-height: 510px;
+
+  margin: auto;
+
+  padding: 55px 20px 45px;
+
+  display: grid;
+
+  grid-template-columns: 0.95fr 1.05fr;
+
+  align-items: center;
+
+  gap: 30px;
+
+  position: relative;
+}
+
+
+/* BACKGROUND GLOW */
+
+.hero-background-glow {
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  filter: blur(110px);
+
+  pointer-events: none;
+}
+
+.glow-one {
+  left: -180px;
+  top: 100px;
+
+  background: rgba(18, 126, 80, 0.18);
+}
+
+.glow-two {
+  right: 5%;
+  bottom: 0;
+
+  background: rgba(31, 170, 111, 0.12);
+}
+
+
+/* HERO CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 620px;
+}
+
+
+/* TOP LABEL */
+
+.top-label {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  border-radius: 30px;
+
+  background: rgba(42, 132, 89, 0.14);
+
+  border: 1px solid rgba(83, 228, 173, 0.24);
+
+  color: #b9dfcb;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+.top-label svg {
+  color: var(--gold);
+}
+
+
+/* HERO HEADING */
+
+.hero-content h1 {
+  margin-top: 25px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: clamp(43px, 5vw, 69px);
+
+  line-height: 1.1;
+
+  letter-spacing: -2.7px;
+
+  font-weight: 800;
+
+  color: #f2f5f2;
+}
+
+.hero-content h1 span {
+  color: var(--gold);
+
+  text-shadow:
+    0 0 25px rgba(217, 196, 119, 0.14);
+}
+
+
+/* HERO DESCRIPTION */
+
+.hero-description {
+  max-width: 540px;
+
+  margin-top: 21px;
+
+  color: #b1c2b7;
+
+  font-size: 15px;
+
+  line-height: 1.85;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+  margin-top: 30px;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 11px;
+
+  padding: 14px 25px;
+
+  border-radius: 30px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      120deg,
+      #0d754d,
+      #19b77a
+    );
+
+  border: 1px solid var(--gold);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  box-shadow:
+    0 0 24px rgba(25, 183, 122, 0.2);
+
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 30px rgba(25, 183, 122, 0.3);
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--gold);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: 0.3s ease;
+}
+
+.secondary-btn:hover {
+  color: white;
+
+  transform: translateX(5px);
+}
+
+
+/* HERO TRUST INFORMATION */
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin-top: 35px;
+
+  color: #a9c0b3;
+
+  font-size: 11px;
+}
+
+.hero-trust span {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.hero-trust svg {
+  color: var(--emerald-light);
+}
+
+
+/* =====================================================
+   5. HERO IMAGE
+===================================================== */
+
+.hero-visual {
+  min-height: 440px;
+
+  width: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(220, 245, 230, 0.18);
+  background-image:
+  linear-gradient(
+    90deg,
+    rgba(5, 22, 15, 0.25),
+    rgba(5, 22, 15, 0.02)
+  ),
+  linear-gradient(
+    0deg,
+    rgba(5, 22, 15, 0.78),
+    transparent 55%
+  ),
+  url('https://cmsback.upi.edu.pa/uploads/diplomados-tec/diplomado-en-gestion-integral-de-granjas-avicolas.webp');
+
+  
+
+  background-size: cover;
+  background-position: center;
+
+  box-shadow:
+    0 25px 75px rgba(0, 0, 0, 0.4),
+    inset 0 0 60px rgba(0, 0, 0, 0.2);
+
+  transition: 0.5s ease;
+}
+
+.hero-visual:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(83, 228, 173, 0.4);
+}
+
+
+/* IMAGE OVERLAY */
+
+.hero-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 40, 27, 0.25),
+      transparent 60%
+    );
+
+  pointer-events: none;
+}
+
+
+/* FLOATING HERO PANEL */
+
+.hero-floating-panel {
+  position: absolute;
+
+  top: 22px;
+  right: 22px;
+
+  width: 185px;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(83, 228, 173, 0.4);
+
+  background: rgba(7, 33, 23, 0.82);
+
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+
+  animation: floatPanel 5s ease-in-out infinite;
+}
+
+.hero-floating-panel span {
+  color: var(--emerald-light);
+
+  font-size: 9px;
+
+  letter-spacing: 1.3px;
+}
+
+.hero-floating-panel strong {
+  color: white;
+
+  font-size: 13px;
+}
+
+.hero-floating-panel svg {
+  color: var(--gold);
+
+  margin: 5px auto;
+}
+
+@keyframes floatPanel {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+
+/* HERO IMAGE CAPTION */
+
+.hero-image-caption {
+  position: absolute;
+
+  left: 20px;
+  bottom: 20px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 16px;
+
+  border-radius: 12px;
+
+  background: rgba(5, 24, 16, 0.88);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+
+  font-size: 11px;
+
+  color: #c3d2c8;
+}
+
+.hero-image-caption strong {
+  color: var(--gold);
+}
+
+.caption-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--emerald-light);
+
+  box-shadow: 0 0 12px var(--emerald-light);
+}
+
+
+/* =====================================================
+   6. FOUR DASHBOARD PANELS
+===================================================== */
+
+.dashboard-preview {
+  width: min(1320px, calc(100% - 70px));
+
+  margin: 0 auto 80px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.05fr
+    1.05fr
+    1.05fr
+    1.05fr;
+
+  gap: 14px;
+}
+
+
+/* COMMON DASHBOARD CARD */
+
+.dashboard-panel {
+  min-width: 0;
+
+  padding: 17px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(21, 48, 36, 0.96),
+      rgba(10, 29, 21, 0.98)
+    );
+
+  border: 1px solid rgba(221, 241, 227, 0.18);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.19),
+    inset 0 1px rgba(255, 255, 255, 0.05);
+
+  transition: 0.3s ease;
+}
+
+.dashboard-panel:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(83, 228, 173, 0.38);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+
+/* PANEL HEADING */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 16px;
+}
+
+.panel-heading h3 {
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  color: #eff5f0;
+}
+
+.panel-live {
+  font-size: 9px;
+
+  letter-spacing: 1px;
+
+  color: var(--emerald-light);
+}
+
+.mint-icon {
+  color: var(--emerald-light);
+}
+
+
+/* =====================================================
+   7. SAFETY DASHBOARD PANEL
+===================================================== */
+
+.safety-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.safety-row {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 10px;
+
+  border-radius: 9px;
+
+  border: 1px solid currentColor;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  font-size: 11px;
+
+  transition: 0.25s ease;
+}
+
+.safety-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.safety-row strong {
+  font-size: 12px;
+}
+
+.safety-row > span:nth-of-type(2) {
+  margin-left: auto;
+
+  font-size: 10px;
+
+  opacity: 0.8;
+}
+
+.safety-indicator {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  box-shadow: 0 0 10px currentColor;
+}
+
+.safety-row svg {
+  flex-shrink: 0;
+}
+
+
+/* SAFETY COLOURS */
+
+.safety-row.green {
+  color: var(--zone-green);
+}
+
+.safety-row.yellow {
+  color: var(--zone-yellow);
+}
+
+.safety-row.orange {
+  color: var(--zone-orange);
+}
+
+.safety-row.red {
+  color: var(--zone-red);
+}
+
+
+/* =====================================================
+   8. CHART DASHBOARD PANEL
+===================================================== */
+
+.chart-subtitle {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+
+  margin-bottom: 10px;
+}
+
+.chart-pulse {
+  color: var(--emerald-light);
+}
+
+.chart-area {
+  width: 100%;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 15px;
+
+  margin-bottom: 5px;
+
+  font-size: 9px;
+
+  color: #9db3a7;
+}
+
+.chart-legend span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.chart-legend i {
+  width: 7px;
+  height: 7px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+}
+
+.legend-green {
+  background: var(--emerald-light);
+}
+
+.legend-gold {
+  background: var(--gold);
+}
+
+.trend-chart {
+  width: 100%;
+  height: auto;
+
+  overflow: visible;
+
+  margin-top: 5px;
+}
+
+.demo-caption {
+  display: block;
+
+  margin-top: 7px;
+
+  font-size: 9px;
+
+  color: #8da497;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   9. SMART MONITORING PANEL
+===================================================== */
+
+.monitoring-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+.monitoring-item {
+  min-height: 105px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 10px 5px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: 0.3s ease;
+}
+
+.monitoring-item:hover {
+  transform: scale(1.04);
+
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.monitoring-icon {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  border: 2px solid currentColor;
+
+  box-shadow: 0 0 17px currentColor;
+
+  margin-bottom: 4px;
+}
+
+.monitoring-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.temperature {
+  color: #f2a64d;
+}
+
+.humidity {
+  color: #4dd9e0;
+}
+
+.air {
+  color: #66e5a7;
+}
+
+.health {
+  color: #d8c477;
+}
+
+.monitoring-item strong {
+  font-size: 11px;
+
+  color: #ecf4ee;
+}
+
+.monitoring-item > span {
+  font-size: 9px;
+
+  color: #9caf9f;
+}
+
+
+/* =====================================================
+   10. WEST BENGAL NETWORK PANEL
+===================================================== */
+
+.network-panel {
+  overflow: hidden;
+
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at 60% 75%,
+      rgba(24, 148, 104, 0.25),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #143829,
+      #091e16
+    );
+}
+
+.network-heading {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.network-heading strong {
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  color: #edf5ee;
+}
+
+.network-heading span {
+  color: var(--gold);
+
+  font-size: 9px;
+
+  letter-spacing: 1.5px;
+}
+
+.network-map {
+  height: 135px;
+
+  margin-top: 3px;
+
+  display: grid;
+  place-items: center;
+}
+
+.network-map svg {
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  filter: drop-shadow(0 0 12px rgba(63, 222, 173, 0.16));
+
+  animation: mapGlow 4s ease-in-out infinite;
+}
+
+@keyframes mapGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(63, 222, 173, 0.12));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 18px rgba(63, 222, 173, 0.4));
+  }
+}
+
+.network-cities {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 6px;
+
+  font-size: 9px;
+
+  color: #d6e6dc;
+}
+
+
+/* =====================================================
+   11. STATISTICS SECTION
+===================================================== */
+
+.stats-section {
+  width: 100%;
+
+  padding: 40px 7%;
+
+  background:
+    linear-gradient(
+      100deg,
+      #0b3624,
+      #105b3a,
+      #0b3524
+    );
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stats-container {
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+  text-align: center;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.19);
+
+  padding: 10px 15px;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-icon {
+  color: var(--gold);
+
+  margin-bottom: 10px;
+}
+
+.stat-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.stat-item h2 {
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 31px;
+
+  font-weight: 800;
+
+  color: white;
+}
+
+.stat-item p {
+  margin-top: 6px;
+
+  font-size: 12px;
+
+  color: #d0e5d7;
+}
+
+
+/* =====================================================
+   12. COMMON SECTION STYLING
+===================================================== */
+
+.section-padding {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  max-width: 750px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+}
+
+.section-label {
+  display: inline-block;
+
+  color: var(--emerald-light);
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  margin-top: 15px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: clamp(29px, 4vw, 43px);
+
+  line-height: 1.25;
+
+  font-weight: 800;
+
+  letter-spacing: -1.4px;
+
+  color: #f0f5f0;
+}
+
+.section-heading p {
+  max-width: 650px;
+
+  margin: 16px auto 0;
+
+  font-size: 14px;
+
+  line-height: 1.85;
+
+  color: #a1b5a8;
+}
+
+
+/* =====================================================
+   13. ABOUT SECTION
+===================================================== */
+
+.about-section {
+  background:
+    radial-gradient(
+      ellipse at 50% 70%,
+      rgba(20, 103, 69, 0.11),
+      transparent 55%
+    );
+}
+
+.about-highlight {
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 27px 30px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  border: 1px solid rgba(83, 228, 173, 0.23);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(18, 57, 39, 0.95),
+      rgba(10, 32, 22, 0.95)
+    );
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+
+  transition: 0.3s ease;
+}
+
+.about-highlight:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(83, 228, 173, 0.5);
+}
+
+.about-highlight-icon {
+  width: 60px;
+  height: 60px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+
+  color: var(--emerald-light);
+
+  background: rgba(83, 228, 173, 0.12);
+}
+
+.about-highlight h3 {
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 17px;
+
+  color: #f0f5f0;
+}
+
+.about-highlight p {
+  margin-top: 8px;
+
+  color: #a5b9ac;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.about-arrow {
+  margin-left: auto;
+
+  flex-shrink: 0;
+
+  color: var(--gold);
+}
+
+
+/* =====================================================
+   14. FEATURES SECTION
+===================================================== */
+
+.features-section {
+  background: rgba(5, 22, 15, 0.55);
+}
+
+.feature-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+.feature-card {
+  position: relative;
+
+  min-height: 245px;
+
+  padding: 26px 24px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(218, 241, 226, 0.13);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(19, 48, 35, 0.96),
+      rgba(9, 28, 20, 0.98)
+    );
+
+  transition: 0.3s ease;
+}
+
+.feature-card::before {
+  content: '';
+
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  top: -90px;
+  right: -80px;
+
+  border-radius: 50%;
+
+  background: rgba(83, 228, 173, 0.08);
+
+  transition: 0.4s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(83, 228, 173, 0.38);
+
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.feature-card:hover::before {
+  transform: scale(2);
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: rgba(83, 228, 173, 0.12);
+
+  color: var(--emerald-light);
+
+  border: 1px solid rgba(83, 228, 173, 0.2);
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-number {
+  position: absolute;
+
+  top: 27px;
+  right: 24px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  color: rgba(217, 196, 119, 0.3);
+}
+
+.feature-card h3 {
+  margin-top: 22px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 16px;
+
+  color: #eef5ef;
+}
+
+.feature-card p {
+  margin-top: 11px;
+
+  color: #9fb4a6;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+.feature-arrow {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 13px;
+
+  color: var(--gold);
+}
+
+
+/* =====================================================
+   15. SAFETY ZONES SECTION
+===================================================== */
+
+.zones-section {
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(17, 72, 47, 0.14),
+      transparent 65%
+    );
+}
+
+.zone-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 17px;
+}
+
+.zone-card {
+  padding: 24px 20px;
+
+  min-height: 220px;
+
+  border-radius: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  background:
+    linear-gradient(
+      145deg,
+      #142d22,
+      #0a1c14
+    );
+
+  transition: 0.3s ease;
+}
+
+.zone-card:hover {
+  transform: translateY(-7px);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.zone-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zone-card-top > span {
+  font-size: 11px;
+
+  font-weight: 800;
+
+  opacity: 0.6;
+}
+
+.zone-circle {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+}
+
+.zone-circle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.zone-card h3 {
+  margin-top: 19px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 19px;
+}
+
+.zone-card h4 {
+  margin-top: 7px;
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+}
+
+.zone-card p {
+  margin-top: 12px;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  color: #a0b3a6;
+}
+
+
+/* GREEN ZONE */
+
+.zone-green {
+  border-top: 3px solid var(--zone-green);
+}
+
+.zone-green h4,
+.zone-green .zone-card-top > span {
+  color: var(--zone-green);
+}
+
+.zone-green .zone-circle {
+  background: rgba(85, 228, 155, 0.13);
+  color: var(--zone-green);
+}
+
+
+/* YELLOW ZONE */
+
+.zone-yellow {
+  border-top: 3px solid var(--zone-yellow);
+}
+
+.zone-yellow h4,
+.zone-yellow .zone-card-top > span {
+  color: var(--zone-yellow);
+}
+
+.zone-yellow .zone-circle {
+  background: rgba(233, 205, 97, 0.13);
+  color: var(--zone-yellow);
+}
+
+
+/* ORANGE ZONE */
+
+.zone-orange {
+  border-top: 3px solid var(--zone-orange);
+}
+
+.zone-orange h4,
+.zone-orange .zone-card-top > span {
+  color: var(--zone-orange);
+}
+
+.zone-orange .zone-circle {
+  background: rgba(240, 161, 91, 0.13);
+  color: var(--zone-orange);
+}
+
+
+/* RED ZONE */
+
+.zone-red {
+  border-top: 3px solid var(--zone-red);
+}
+
+.zone-red h4,
+.zone-red .zone-card-top > span {
+  color: var(--zone-red);
+}
+
+.zone-red .zone-circle {
+  background: rgba(237, 100, 116, 0.13);
+  color: var(--zone-red);
+}
+
+
+/* DISCLAIMER */
+
+.zone-disclaimer {
+  max-width: 900px;
+
+  margin: 27px auto 0;
+
+  text-align: center;
+
+  color: #849b8d;
+
+  font-size: 11px;
+
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   16. MANAGEMENT SECTION
+===================================================== */
+
+.management-section {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 21, 14, 0.7),
+      rgba(10, 36, 25, 0.5)
+    );
+}
+
+.management-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+.management-card {
+  padding: 27px 25px;
+
+  min-height: 255px;
+
+  border: 1px solid rgba(220, 244, 229, 0.14);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #15382a,
+      #0b2118
+    );
+
+  transition: 0.3s ease;
+}
+
+.management-card:hover {
+  border-color: rgba(83, 228, 173, 0.4);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.management-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.management-card-top > span {
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+
+  color: var(--gold);
+}
+
+.management-icon {
+  width: 47px;
+  height: 47px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+
+  color: var(--emerald-light);
+
+  background: rgba(83, 228, 173, 0.12);
+}
+
+.management-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.management-card h3 {
+  margin-top: 22px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 20px;
+
+  color: #f1f5f1;
+}
+
+.management-card h4 {
+  margin-top: 6px;
+
+  color: var(--gold);
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+.management-card p {
+  margin-top: 14px;
+
+  color: #a5b9ac;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   17. LOGIN SECTION
+===================================================== */
+
+.login-section {
+  margin: 50px 8% 80px;
+
+  padding: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  border: 1px solid rgba(217, 196, 119, 0.35);
+
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(33, 135, 91, 0.25),
+      transparent 50%
+    ),
+    linear-gradient(
+      115deg,
+      #153c2b,
+      #0a2118
+    );
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+.login-content h2 {
+  margin-top: 15px;
+
+  font-family: 'Manrope', sans-serif;
+
+  font-size: clamp(25px, 3vw, 38px);
+
+  line-height: 1.25;
+
+  color: #f2f6f2;
+}
+
+.login-content p {
+  max-width: 570px;
+
+  margin-top: 13px;
+
+  color: #b0c2b6;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* LOGIN BUTTONS */
+
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+.admin-btn,
+.owner-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px 20px;
+
+  border-radius: 9px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  transition: 0.3s ease;
+}
+
+.admin-btn {
+  background: var(--emerald-dark);
+
+  color: white;
+
+  border: 1px solid var(--emerald-light);
+}
+
+.admin-btn:hover {
+  background: var(--emerald);
+
+  transform: translateY(-3px);
+}
+
+.owner-btn {
+  background: rgba(255, 255, 255, 0.06);
+
+  color: var(--gold-light);
+
+  border: 1px solid rgba(217, 196, 119, 0.45);
+}
+
+.owner-btn:hover {
+  background: rgba(217, 196, 119, 0.12);
+
+  transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   18. FOOTER
+===================================================== */
+
+.footer {
+  padding: 40px 8% 22px;
+
+  background: #04130d;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding-bottom: 30px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.footer-brand h2 {
+  font-family: 'Manrope', sans-serif;
+
+  font-size: 18px;
+
+  color: var(--gold);
+}
+
+.footer-brand span {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 9px;
+
+  letter-spacing: 1px;
+
+  color: #8fa99a;
+}
+
+.footer-top > p {
+  color: #b4c5b9;
+
+  font-size: 12px;
+}
+
+.footer-top > p strong {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #84998d;
+
+  font-size: 10px;
+}
+
+
+/* =====================================================
+   19. ANIMATIONS
+===================================================== */
+
+@keyframes softGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(83, 228, 173, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(83, 228, 173, 0.3);
+  }
+}
+
+.monitoring-icon {
+  animation: softGlow 4s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   20. LARGE TABLETS
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .navbar,
+  .hero-section,
+  .dashboard-preview {
+    width: calc(100% - 45px);
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .hero-visual {
+    min-height: 390px;
+  }
+
+  .dashboard-preview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =====================================================
+   21. TABLETS
+===================================================== */
+
+@media (max-width: 850px) {
+
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .brand-text h2 {
+    font-size: 17px;
+  }
+
+  .brand-text span {
+    font-size: 8px;
+  }
+
+  .nav-login {
+    padding: 11px 18px;
+
+    font-size: 12px;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+
+    padding-top: 55px;
+  }
+
+  .hero-content {
+    max-width: 700px;
+  }
+
+  .hero-content h1 {
+    font-size: 55px;
+  }
+
+  .hero-visual {
+    min-height: 430px;
+
+    width: 100%;
+  }
+
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .management-card {
+    min-height: auto;
+  }
+
+  .login-section {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .login-buttons {
+    flex-direction: row;
+
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* =====================================================
+   22. MOBILE DESIGN
+===================================================== */
+
+@media (max-width: 600px) {
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  .navbar {
+    width: calc(100% - 24px);
+
+    min-height: 66px;
+
+    margin-top: 10px;
+
+    padding: 9px 12px;
+
+    border-radius: 14px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-text h2 {
+    font-size: 15px;
+  }
+
+  .brand-text span {
+    font-size: 7px;
+
+    letter-spacing: 0.7px;
+  }
+
+  .nav-login {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+
+    position: absolute;
+
+    top: 75px;
+
+    left: 0;
+    right: 0;
+
+    padding: 20px;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 22px;
+
+    border-radius: 14px;
+
+    background: rgba(8, 31, 21, 0.98);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+
+  /* MOBILE HERO */
+
+  .hero-section {
+    width: calc(100% - 30px);
+
+    padding: 42px 0 30px;
+
+    gap: 28px;
+  }
+
+  .top-label {
+    font-size: 8px;
+
+    padding: 9px 11px;
+
+    letter-spacing: 0.8px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(39px, 10vw, 53px);
+
+    letter-spacing: -1.8px;
+
+    margin-top: 20px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    gap: 16px;
+  }
+
+  .primary-btn {
+    padding: 12px 17px;
+
+    font-size: 12px;
+  }
+
+  .secondary-btn {
+    font-size: 12px;
+  }
+
+  .hero-trust {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+
+    border-radius: 17px;
+  }
+
+  .hero-floating-panel {
+    top: 12px;
+    right: 12px;
+
+    width: 145px;
+
+    padding: 11px;
+  }
+
+  .hero-floating-panel strong {
+    font-size: 11px;
+  }
+
+  .hero-floating-panel svg {
+    width: 33px;
+    height: 33px;
+  }
+
+  .hero-image-caption {
+    left: 10px;
+    bottom: 10px;
+
+    padding: 9px;
+
+    font-size: 9px;
+
+    gap: 6px;
+  }
+
+
+  /* MOBILE DASHBOARD */
+
+  .dashboard-preview {
+    width: calc(100% - 30px);
+
+    grid-template-columns: 1fr;
+
+    gap: 13px;
+
+    margin-bottom: 45px;
+  }
+
+  .dashboard-panel {
+    padding: 17px;
+  }
+
+  .panel-heading h3 {
+    font-size: 14px;
+  }
+
+  .safety-row {
+    padding: 10px;
+
+    font-size: 11px;
+  }
+
+  .monitoring-item {
+    min-height: 110px;
+  }
+
+
+  /* MOBILE STATISTICS */
+
+  .stats-section {
+    padding: 28px 15px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px 10px;
+  }
+
+  .stat-item {
+    border-right: none;
+  }
+
+  .stat-item h2 {
+    font-size: 25px;
+  }
+
+  .stat-item p {
+    font-size: 10px;
+  }
+
+
+  /* MOBILE SECTIONS */
+
+  .section-padding {
+    padding: 55px 18px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+
+    letter-spacing: -0.7px;
+  }
+
+  .section-heading p {
+    font-size: 12px;
+  }
+
+  .about-highlight {
+    padding: 20px;
+
+    gap: 13px;
+  }
+
+  .about-highlight-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .about-highlight h3 {
+    font-size: 14px;
+  }
+
+  .about-highlight p {
+    font-size: 11px;
+  }
+
+  .about-arrow {
+    display: none;
+  }
+
+
+  /* MOBILE FEATURES */
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .feature-card {
+    min-height: auto;
+
+    padding: 22px;
+  }
+
+  .feature-card h3 {
+    font-size: 15px;
+  }
+
+  .feature-card p {
+    font-size: 12px;
+  }
+
+
+  /* MOBILE ZONES */
+
+  .zone-grid {
+    grid-template-columns: 1fr;
+
+    gap: 13px;
+  }
+
+  .zone-card {
+    min-height: auto;
+
+    padding: 20px;
+  }
+
+  .zone-card h3 {
+    font-size: 17px;
+  }
+
+
+  /* MOBILE MANAGEMENT */
+
+  .management-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .management-card {
+    padding: 23px;
+  }
+
+
+  /* MOBILE LOGIN */
+
+  .login-section {
+    margin: 30px 15px 50px;
+
+    padding: 25px 20px;
+
+    border-radius: 16px;
+
+    gap: 24px;
+  }
+
+  .login-content h2 {
+    font-size: 25px;
+  }
+
+  .login-content p {
+    font-size: 12px;
+  }
+
+  .login-buttons {
+    width: 100%;
+
+    flex-direction: column;
+  }
+
+  .admin-btn,
+  .owner-btn {
+    width: 100%;
+  }
+
+
+  /* MOBILE FOOTER */
+
+  .footer {
+    padding: 30px 20px 18px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+  .footer-top > p {
+    line-height: 1.8;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+
+    gap: 10px;
+
+    font-size: 9px;
+  }
+
+}
+
+
+/* =====================================================
+   23. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+/* =========================================
+   WB POULTRY CARE - PREMIUM VISUAL UPGRADE
+========================================= */
+
+/* Premium hero image */
+
+.hero-visual {
+  background-position: center;
+  background-size: cover;
+
+  border: 1px solid rgba(217, 196, 119, 0.35);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.42),
+    0 0 35px rgba(25, 183, 122, 0.10),
+    inset 0 0 50px rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.hero-visual:hover {
+  transform: translateY(-6px) scale(1.005);
+
+  box-shadow:
+    0 30px 85px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(25, 183, 122, 0.18);
+}
+
+/* Premium dashboard glass effect */
+
+.dashboard-panel {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.24),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dashboard-panel:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(83, 228, 173, 0.55);
+
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.32),
+    0 0 22px rgba(25, 183, 122, 0.09);
+}
+
+/* Premium gold headings */
+
+.section-heading h2 {
+  text-shadow:
+    0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Glowing emerald buttons */
+
+.primary-btn,
+.nav-login {
+  box-shadow:
+    0 0 15px rgba(25, 183, 122, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.primary-btn:hover,
+.nav-login:hover {
+  box-shadow:
+    0 0 30px rgba(25, 183, 122, 0.38);
+}
+
+/* More refined feature cards */
+
+.feature-card {
+  backdrop-filter: blur(12px);
+
+  transition: all 0.4s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-9px);
+
+  border-color: rgba(217, 196, 119, 0.45);
+}
+
+/* Animated safety indicators */
+
+.safety-indicator {
+  animation: safetyPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes safetyPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 7px currentColor;
+  }
+
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 17px currentColor;
+  }
+}
+
+/* Premium monitoring cards */
+
+.monitoring-item {
+  backdrop-filter: blur(12px);
+
+  transition: all 0.35s ease;
+}
+
+.monitoring-item:hover {
+  transform: translateY(-5px) scale(1.025);
+
+  border-color: rgba(83, 228, 173, 0.4);
+}
+
+/* Premium navigation */
+
+.navbar {
+  background: rgba(9, 34, 23, 0.88);
+
+  border-color: rgba(217, 196, 119, 0.22);
+}
+
+/* Smooth section appearance */
+
+.about-highlight,
+.management-card,
+.zone-card {
+  transition: all 0.35s ease;
+}
+
+/* Mobile image adjustment */
+
+@media (max-width: 600px) {
+  .hero-visual {
+    background-position: center;
+    min-height: 320px;
+  }
+}
+
+/* =========================================
+   WB POULTRY CARE — PREMIUM WEST BENGAL MAP
+========================================= */
+
+.wb-interactive-map {
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  overflow: hidden;
+  position: relative;
+
+  border: 1px solid rgba(217, 196, 119, 0.28);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(25, 183, 122, 0.13),
+      transparent 42%
+    ),
+    linear-gradient(145deg, #102e21, #061a13);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.28),
+    inset 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* MAP TOOLBAR */
+
+.wb-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 17px;
+}
+
+.wb-map-eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.wb-map-toolbar h3 {
+  margin-top: 7px;
+  color: #f1f5f1;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.wb-map-toolbar p {
+  margin-top: 6px;
+  color: #9fb6a8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* DISTRICT SELECTOR */
+
+.wb-map-toolbar select {
+  min-width: 145px;
+  max-width: 190px;
+  padding: 11px 13px;
+
+  color: #eaf5ee;
+  background: #102d20;
+
+  border: 1px solid rgba(83, 228, 173, 0.35);
+  border-radius: 9px;
+
+  outline: none;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.wb-map-toolbar select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 196, 119, 0.12);
+}
+
+.wb-map-toolbar select option {
+  color: white;
+  background: #102d20;
+}
+
+/* MAP FRAME */
+
+.wb-map-container {
+  width: 100%;
+  height: 390px;
+  min-height: 280px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(83, 228, 173, 0.3);
+  border-radius: 13px;
+
+  background: #071b14;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(25, 183, 122, 0.07);
+}
+
+.wb-leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  background: #071b14;
+  z-index: 1;
+}
+
+/* LEAFLET CONTROLS */
+
+.wb-leaflet-map .leaflet-control-zoom a {
+  color: var(--emerald-light);
+  background: rgba(7, 29, 20, 0.94);
+  border-color: rgba(83, 228, 173, 0.25);
+}
+
+.wb-leaflet-map .leaflet-control-zoom a:hover {
+  color: var(--gold);
+  background: #153a29;
+}
+
+.wb-leaflet-map .leaflet-control-attribution {
+  color: #c0d0c5;
+  background: rgba(5, 22, 15, 0.82);
+  font-size: 9px;
+}
+
+.wb-leaflet-map .leaflet-control-attribution a {
+  color: var(--emerald-light);
+}
+
+/* DISTRICT TOOLTIP */
+
+.wb-map-tooltip {
+  padding: 6px 9px !important;
+
+  color: #f5f8f5 !important;
+  background: rgba(5, 28, 19, 0.95) !important;
+
+  border: 1px solid rgba(217, 196, 119, 0.65) !important;
+  border-radius: 7px !important;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35) !important;
+
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+.wb-map-tooltip::before {
+  display: none !important;
+}
+
+/* FARM POPUP */
+
+.wb-leaflet-map .leaflet-popup-content-wrapper {
+  color: #eaf5ee;
+  background: #0b281c;
+
+  border: 1px solid rgba(83, 228, 173, 0.35);
+  border-radius: 11px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.wb-leaflet-map .leaflet-popup-tip {
+  background: #0b281c;
+}
+
+.wb-leaflet-map .leaflet-popup-content {
+  margin: 13px 15px;
+}
+
+.wb-leaflet-map .leaflet-popup-close-button {
+  color: var(--gold) !important;
+}
+
+.wb-farm-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 145px;
+  font-size: 11px;
+}
+
+.wb-farm-popup strong {
+  margin-bottom: 3px;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.wb-farm-popup span {
+  color: #c4d7ca;
+}
+
+/* LOADING AND ERROR MESSAGE */
+
+.wb-map-message {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 500;
+
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+
+  transform: translateX(-50%);
+
+  color: #eaf5ee;
+  background: rgba(6, 31, 21, 0.94);
+
+  border: 1px solid rgba(83, 228, 173, 0.35);
+  border-radius: 9px;
+
+  font-size: 10px;
+  text-align: center;
+}
+
+.wb-map-error {
+  color: #ffb4b9;
+  border-color: rgba(237, 100, 116, 0.55);
+}
+
+/* SAFETY LEGEND */
+
+.wb-map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-top: 17px;
+}
+
+.wb-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #c5d6cb;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.wb-map-legend i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.legend-safe {
+  background: #55e49b;
+  color: #55e49b;
+}
+
+.legend-warning {
+  background: #e9cd61;
+  color: #e9cd61;
+}
+
+.legend-risk {
+  background: #f0a15b;
+  color: #f0a15b;
+}
+
+.legend-critical {
+  background: #ed6474;
+  color: #ed6474;
+}
+
+/* MAP DISCLAIMER */
+
+.wb-map-disclaimer {
+  margin-top: 13px;
+
+  color: #849b8d;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .wb-map-container {
+    height: 350px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .wb-interactive-map {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .wb-map-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .wb-map-toolbar h3 {
+    font-size: 17px;
+  }
+
+  .wb-map-toolbar select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .wb-map-container {
+    height: 310px;
+    min-height: 260px;
+  }
+
+  .wb-leaflet-map {
+    min-height: 260px;
+  }
+
+  .wb-map-legend {
+    gap: 12px;
+  }
+
+  .wb-map-legend span {
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================
+   DASHBOARD — COMPACT FOUR PANEL LAYOUT
+========================================= */
+
+.dashboard-preview {
+  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.dashboard-panel {
+  height: fit-content;
+  min-height: 0;
+  padding: 14px;
+  align-self: start;
+}
+
+/* Keep the map panel compact too */
+
+.network-panel {
+  height: fit-content;
+  min-height: 0;
+}
+
+.wb-interactive-map {
+  padding: 12px;
+}
+
+.wb-map-container {
+  height: 260px;
+  min-height: 240px;
+}
+
+.wb-leaflet-map {
+  min-height: 240px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .dashboard-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .dashboard-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel {
+    width: 100%;
+  }
+
+  .wb-map-container {
+    height: 280px;
+  }
+}
+
+/* =========================================
+   WB POULTRY CARE — LARGE MAP DISPLAY
+   ========================================= */
+
+/* Three dashboard cards in one row */
+.dashboard-preview-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+/* Give the map section the full available width */
+.farm-network-section {
+  width: 100%;
+  max-width: none;
+  padding: 55px 2.5vw 65px;
+  margin: 0 auto;
+}
+
+/* Map heading */
+.farm-network-section .section-heading {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+/* Full-width map wrapper */
+.farm-network-map {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* Map outer panel */
+.farm-network-map .wb-interactive-map {
+  width: 100%;
+  max-width: none;
+  padding: 20px;
+  border-radius: 22px;
+}
+
+/* Large landscape map */
+.farm-network-map .wb-map-container {
+  width: 100%;
+  height: clamp(600px, 78vh, 1000px);
+  min-height: 600px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Make Leaflet fill the entire map container */
+.farm-network-map .wb-leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+}
+
+/* Tablet layout */
+@media (max-width: 1000px) {
+  .dashboard-preview-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .farm-network-section .wb-map-container {
+    height: 70vh;
+    min-height: 500px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .dashboard-preview-three {
+    grid-template-columns: 1fr;
+  }
+
+  .farm-network-section {
+    padding: 35px 12px;
+  }
+
+  .farm-network-map .wb-interactive-map {
+    padding: 10px;
+  }
+
+  .farm-network-section .wb-map-container {
+    height: 65vh;
+    min-height: 420px;
+  }
+
+  .farm-network-section .wb-leaflet-map {
+    min-height: 420px;
+  }
+}
+
+
+
+/* ==========================================
+   FINAL MAP SIZE — 16:10 LANDSCAPE
+   ========================================== */
+
+.farm-network-section {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 30px 1.5vw !important;
+}
+
+.farm-network-map {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+.farm-network-map .wb-interactive-map {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 12px !important;
+}
+
+/* Exact 16:10 map viewport */
+.farm-network-map .wb-map-container {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 10 !important;
+  overflow: hidden !important;
+  border-radius: 14px;
+}
+
+/* Leaflet fills the 16:10 viewport */
+.farm-network-map .wb-leaflet-map {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Keep the three dashboard cards horizontal */
+.dashboard-preview-three {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: 18px;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  .dashboard-preview-three {
+    grid-template-columns: 1fr !important;
+  }
+
+  .farm-network-section {
+    padding: 20px 10px !important;
+  }
+
+  .farm-network-map .wb-map-container {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+/* =====================================================
+   WB POULTRY CARE — FINAL DASHBOARD AND MAP LAYOUT
+===================================================== */
+
+/* Three compact dashboard cards across the desktop row */
+.dashboard-preview-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+
+/* Independent, centred map section */
+.farm-network-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 24px 50px;
+}
+
+.farm-network-map {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Map panel */
+.farm-network-map .wb-interactive-map {
+  width: 100%;
+  max-width: 100%;
+  padding: 14px;
+}
+
+/* Preserve vertical height and reduce horizontal width */
+.farm-network-map .wb-map-container {
+  width: 100%;
+  height: 390px;
+  min-height: 390px;
+  aspect-ratio: auto;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Leaflet fills the map viewport */
+.farm-network-map .wb-leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+  .dashboard-preview-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .farm-network-section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .dashboard-preview-three {
+    grid-template-columns: 1fr;
+  }
+
+  .farm-network-section {
+    padding: 28px 12px 38px;
+  }
+
+  .farm-network-map {
+    max-width: 100%;
+  }
+
+  .farm-network-map .wb-map-container {
+    height: 340px;
+    min-height: 340px;
+  }
+
+  .farm-network-map .wb-leaflet-map {
+    min-height: 340px;
+  }
+}
+
+/* =====================================================
+   WB POULTRY CARE — MAP MONITORING PAGE
+   ===================================================== */
+
+.map-monitoring-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+  color: var(--text-white);
+  background:
+    radial-gradient(ellipse at 75% 5%, rgba(25, 183, 122, 0.13), transparent 38%),
+    linear-gradient(145deg, #071b13, #04140e 65%, #0a2118);
+}
+
+/* PAGE HEADER */
+
+.map-page-header {
+  width: min(1500px, 100%);
+  margin: 0 auto 25px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 25px;
+}
+
+.map-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--gold);
+  background: rgba(255,255,255,0.035);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.map-back-button:hover {
+  background: rgba(25,183,122,0.15);
+  border-color: var(--emerald);
+  transform: translateY(-2px);
+}
+
+.map-page-title {
+  text-align: center;
+}
+
+.map-page-title .section-label {
+  color: var(--emerald-light);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+
+.map-page-title h1 {
+  margin-top: 7px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+}
+
+.map-page-title h1 span {
+  color: var(--gold);
+}
+
+.map-page-title p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.map-page-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid rgba(83,228,173,0.25);
+  border-radius: 30px;
+  background: rgba(25,183,122,0.08);
+  color: var(--emerald-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.map-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald-light);
+  box-shadow: 0 0 12px var(--emerald-light);
+}
+
+/* INFORMATION BAR */
+
+.map-information-bar {
+  width: min(1500px, 100%);
+  margin: 0 auto 18px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(16,43,32,0.75);
+}
+
+.map-information-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.map-information-bar svg {
+  color: var(--emerald-light);
+}
+
+/* MAIN MAP SECTION */
+
+.map-page-main {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+}
+
+.map-page-container {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(16,43,32,0.95), rgba(5,24,16,0.98));
+  box-shadow: 0 20px 55px rgba(0,0,0,0.25);
+}
+
+.map-page-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.map-page-section-heading span {
+  color: var(--emerald-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.map-page-section-heading h2 {
+  margin-top: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* MAP CANVAS */
+
+.map-page-canvas {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(83,228,173,0.22);
+  border-radius: 15px;
+  background: #071b13;
+}
+
+.map-page-canvas .wb-interactive-map {
+  width: 100%;
+  max-width: none;
+  padding: 15px;
+  border: 0;
+  border-radius: 0;
+}
+
+.map-page-canvas .wb-map-container {
+  width: 100%;
+  height: min(68vh, 680px);
+  min-height: 430px;
+}
+
+.map-page-canvas .wb-leaflet-map {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+}
+
+/* FOOTER */
+
+.map-page-footer {
+  width: min(1500px, 100%);
+  margin: 22px auto 0;
+  padding: 18px 5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.map-page-footer span:first-child {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .map-page-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .map-page-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .map-back-button {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .map-page-status {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .map-information-bar {
+    gap: 18px;
+  }
+
+  .map-page-canvas .wb-map-container {
+    height: 540px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .map-monitoring-page {
+    padding: 13px;
+  }
+
+  .map-page-header {
+    gap: 15px;
+  }
+
+  .map-page-title h1 {
+    font-size: 27px;
+  }
+
+  .map-page-title p {
+    font-size: 12px;
+  }
+
+  .map-back-button,
+  .map-page-status {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .map-information-bar {
+    padding: 13px;
+    justify-content: flex-start;
+    gap: 14px 20px;
+  }
+
+  .map-information-bar > div {
+    font-size: 9px;
+  }
+
+  .map-page-container {
+    padding: 11px;
+  }
+
+  .map-page-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .map-page-canvas .wb-interactive-map {
+    padding: 8px;
+  }
+
+  .map-page-canvas .wb-map-container {
+    height: 440px;
+    min-height: 440px;
+  }
+
+  .map-page-canvas .wb-leaflet-map {
+    min-height: 440px;
+  }
+
+  .map-page-footer {
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.6;
+  }
+}
+/* =====================================================
+   WEST BENGAL MAP — DISTRICT LABEL IMPROVEMENTS
+   ===================================================== */
+
+.wb-map-tooltip {
+  background: rgba(5, 27, 19, 0.92) !important;
+  border: 1px solid rgba(83, 228, 173, 0.65) !important;
+  border-radius: 5px !important;
+  color: #eaf8ef !important;
+  padding: 4px 7px !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.4) !important;
+  white-space: nowrap;
+}
+
+.wb-map-tooltip::before {
+  display: none !important;
+}
+
+.leaflet-tooltip-pane {
+  pointer-events: none;
+}
+
+/* Improve district boundary visibility */
+
+.wb-leaflet-map .leaflet-overlay-pane path {
+  transition: fill-opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+/* Improve zoom controls */
+
+.wb-leaflet-map .leaflet-control-zoom a {
+  background: #102b20 !important;
+  color: #53e4ad !important;
+  border-color: rgba(83, 228, 173, 0.3) !important;
+}
+
+.wb-leaflet-map .leaflet-control-zoom a:hover {
+  background: #19543b !important;
+  color: #ffffff !important;
+}

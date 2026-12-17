@@ -1,0 +1,930 @@
+[
+  {
+    "lgdCode": "801657",
+    "records": [
+      {
+        "villageName": "Dhulian (M)",
+        "districtId": "9",
+        "subdistrictId": "81",
+        "villageCategory": "Fully_Urban"
+      },
+      {
+        "villageName": "Dhulian (M)",
+        "districtId": "9",
+        "subdistrictId": "80",
+        "villageCategory": "Fully_Urban"
+      }
+    ]
+  },
+  {
+    "lgdCode": "322522",
+    "records": [
+      {
+        "villageName": "Nakful",
+        "districtId": "14",
+        "subdistrictId": "176",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Nakful",
+        "districtId": "14",
+        "subdistrictId": "176",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "320152",
+    "records": [
+      {
+        "villageName": "Barwari Chak",
+        "districtId": "11",
+        "subdistrictId": "139",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Raipur",
+        "districtId": "11",
+        "subdistrictId": "139",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "331639",
+    "records": [
+      {
+        "villageName": "Matha",
+        "districtId": "17",
+        "subdistrictId": "251",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Matha",
+        "districtId": "17",
+        "subdistrictId": "251",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Matha",
+        "districtId": "17",
+        "subdistrictId": "251",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Matha",
+        "districtId": "17",
+        "subdistrictId": "251",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "330526",
+    "records": [
+      {
+        "villageName": "Mejharadi",
+        "districtId": "17",
+        "subdistrictId": "243",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Mejharadi",
+        "districtId": "17",
+        "subdistrictId": "243",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "331848",
+    "records": [
+      {
+        "villageName": "Berada",
+        "districtId": "17",
+        "subdistrictId": "196",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Berada",
+        "districtId": "17",
+        "subdistrictId": "196",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "336277",
+    "records": [
+      {
+        "villageName": "Lalgarh Jangalkhas",
+        "districtId": "22",
+        "subdistrictId": "324",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Lalgarh Jangalkhas",
+        "districtId": "22",
+        "subdistrictId": "324",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "310606",
+    "records": [
+      {
+        "villageName": "Charulya",
+        "districtId": "7",
+        "subdistrictId": "57",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Charulya",
+        "districtId": "7",
+        "subdistrictId": "57",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "312140",
+    "records": [
+      {
+        "villageName": "Degun",
+        "districtId": "8",
+        "subdistrictId": "66",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Bhaluka",
+        "districtId": "8",
+        "subdistrictId": "66",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "312342",
+    "records": [
+      {
+        "villageName": "Iswarp<r",
+        "districtId": "8",
+        "subdistrictId": "69",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Iswarp<r",
+        "districtId": "8",
+        "subdistrictId": "69",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "312036",
+    "records": [
+      {
+        "villageName": "Khurial",
+        "districtId": "8",
+        "subdistrictId": "65",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Khurial",
+        "districtId": "8",
+        "subdistrictId": "65",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "317013",
+    "records": [
+      {
+        "villageName": "Tilpara (P)",
+        "districtId": "10",
+        "subdistrictId": "116",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Tilpara (P)",
+        "districtId": "10",
+        "subdistrictId": "116",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "318066",
+    "records": [
+      {
+        "villageName": "Dharampur (P)",
+        "districtId": "10",
+        "subdistrictId": "123",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Dharampur (P)",
+        "districtId": "10",
+        "subdistrictId": "122",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "338420",
+    "records": [
+      {
+        "villageName": "Ghosh Khira",
+        "districtId": "21",
+        "subdistrictId": "310",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Talchhara",
+        "districtId": "21",
+        "subdistrictId": "310",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "338672",
+    "records": [
+      {
+        "villageName": "Dhadkidanga",
+        "districtId": "21",
+        "subdistrictId": "311",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Godamauli",
+        "districtId": "21",
+        "subdistrictId": "311",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "341649",
+    "records": [
+      {
+        "villageName": "Bagmari",
+        "districtId": "21",
+        "subdistrictId": "313",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Bagmari",
+        "districtId": "21",
+        "subdistrictId": "310",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "339346",
+    "records": [
+      {
+        "villageName": "Khayerbani",
+        "districtId": "21",
+        "subdistrictId": "312",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Khayerbani",
+        "districtId": "21",
+        "subdistrictId": "302",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "338608",
+    "records": [
+      {
+        "villageName": "Pindra Gerya",
+        "districtId": "21",
+        "subdistrictId": "310",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Pindra Gerya",
+        "districtId": "21",
+        "subdistrictId": "310",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "337089",
+    "records": [
+      {
+        "villageName": "Chandrapur",
+        "districtId": "21",
+        "subdistrictId": "303",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Baharbuni",
+        "districtId": "21",
+        "subdistrictId": "303",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "334698",
+    "records": [
+      {
+        "villageName": "Mauraltala Mukundapur (K)",
+        "districtId": "20",
+        "subdistrictId": "290",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Dhananjoypur (K)",
+        "districtId": "20",
+        "subdistrictId": "290",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "334186P",
+    "records": [
+      {
+        "villageName": "Sadashibpur (M) (P)",
+        "districtId": "20",
+        "subdistrictId": "285",
+        "villageCategory": "Fully_Urban"
+      },
+      {
+        "villageName": "Sadashibpur (M) (P)",
+        "districtId": "20",
+        "subdistrictId": "290",
+        "villageCategory": "Fully_Urban"
+      }
+    ]
+  },
+  {
+    "lgdCode": "335164",
+    "records": [
+      {
+        "villageName": "Lahiripur",
+        "districtId": "20",
+        "subdistrictId": "296",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Luxbagan",
+        "districtId": "20",
+        "subdistrictId": "296",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Sudhansupur",
+        "districtId": "20",
+        "subdistrictId": "296",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Sadhupur",
+        "districtId": "20",
+        "subdistrictId": "296",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Hamilton Abad",
+        "districtId": "20",
+        "subdistrictId": "296",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "335111",
+    "records": [
+      {
+        "villageName": "Garanbose",
+        "districtId": "20",
+        "subdistrictId": "295",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Birinchibari",
+        "districtId": "20",
+        "subdistrictId": "295",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Nafarganj",
+        "districtId": "20",
+        "subdistrictId": "295",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "333299",
+    "records": [
+      {
+        "villageName": "Ganye Gangadharpur (CT)",
+        "districtId": "20",
+        "subdistrictId": "273",
+        "villageCategory": "partly_urban"
+      },
+      {
+        "villageName": "Asuti (CT)",
+        "districtId": "20",
+        "subdistrictId": "273",
+        "villageCategory": "partly_urban"
+      }
+    ]
+  },
+  {
+    "lgdCode": "347148N109",
+    "records": [
+      {
+        "villageName": "Matla (CT)",
+        "districtId": "20",
+        "subdistrictId": "281",
+        "villageCategory": "partly_urban"
+      },
+      {
+        "villageName": "Matla Char",
+        "districtId": "20",
+        "subdistrictId": "281",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "334623",
+    "records": [
+      {
+        "villageName": "Rangatala",
+        "districtId": "20",
+        "subdistrictId": "289",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Nutan Tyangrachar",
+        "districtId": "20",
+        "subdistrictId": "289",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307068",
+    "records": [
+      {
+        "villageName": "Makrapara Tea Garden",
+        "districtId": "4",
+        "subdistrictId": "29",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Makrapara Tea Garden",
+        "districtId": "4",
+        "subdistrictId": "29",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307067",
+    "records": [
+      {
+        "villageName": "Garochera Bandapani",
+        "districtId": "4",
+        "subdistrictId": "29",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Garochera Bandapani",
+        "districtId": "4",
+        "subdistrictId": "29",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307322",
+    "records": [
+      {
+        "villageName": "Uttar Chakirbas",
+        "districtId": "4",
+        "subdistrictId": "33",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Uttar Chakirbas",
+        "districtId": "4",
+        "subdistrictId": "33",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307107",
+    "records": [
+      {
+        "villageName": "Parmalangi",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Parmalangi",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Parmalangi",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Parmalangi",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Parmalangi",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307245",
+    "records": [
+      {
+        "villageName": "Patkapara Tea Garden",
+        "districtId": "4",
+        "subdistrictId": "32",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Patkapara Tea Garden",
+        "districtId": "4",
+        "subdistrictId": "32",
+        "villageCategory": "rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307144N151",
+    "records": [
+      {
+        "villageName": "Raja Bhat Khawa",
+        "districtId": "4",
+        "subdistrictId": "27",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Raja Bhat Khawa Madhya",
+        "districtId": "4",
+        "subdistrictId": "27",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "306264N030",
+    "records": [
+      {
+        "villageName": "Mongpong F V(Chaa acre)",
+        "districtId": "2",
+        "subdistrictId": "11",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Mongpong F V(Chaa acre)",
+        "districtId": "2",
+        "subdistrictId": "11",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "306448",
+    "records": [
+      {
+        "villageName": "Sepoydhura Tea Garden",
+        "districtId": "1",
+        "subdistrictId": "5",
+        "villageCategory": "Others"
+      },
+      {
+        "villageName": "Sepoydhura Tea Garden",
+        "districtId": "1",
+        "subdistrictId": "5",
+        "villageCategory": "Others"
+      }
+    ]
+  },
+  {
+    "lgdCode": "801634",
+    "records": [
+      {
+        "villageName": "Darjeeling (M)",
+        "districtId": "1",
+        "subdistrictId": "1",
+        "villageCategory": "Fully_Urban"
+      },
+      {
+        "villageName": "Darjeeling (M)",
+        "districtId": "1",
+        "subdistrictId": "3",
+        "villageCategory": "Fully_Urban"
+      }
+    ]
+  },
+  {
+    "lgdCode": "306443",
+    "records": [
+      {
+        "villageName": "Sukna Forest",
+        "districtId": "1",
+        "subdistrictId": "5",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Sukna Forest",
+        "districtId": "1",
+        "subdistrictId": "5",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "306364",
+    "records": [
+      {
+        "villageName": "Senchal Forest",
+        "districtId": "1",
+        "subdistrictId": "3",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Senchal Forest",
+        "districtId": "1",
+        "subdistrictId": "3",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307403",
+    "records": [
+      {
+        "villageName": "Red Bank",
+        "districtId": "3",
+        "subdistrictId": "19",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Red Bank (D)",
+        "districtId": "3",
+        "subdistrictId": "19",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Red Bank (D)",
+        "districtId": "3",
+        "subdistrictId": "19",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Red Bank (D)",
+        "districtId": "3",
+        "subdistrictId": "19",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307498",
+    "records": [
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gadang Dwitia Khanda",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307489",
+    "records": [
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Magurmari",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307492",
+    "records": [
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Fully_Urban"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Partly_Urban"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Partly_Urban"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Gosairhat Chhits",
+        "districtId": "3",
+        "subdistrictId": "24",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307610",
+    "records": [
+      {
+        "villageName": "Singimari Pratham Khanda",
+        "districtId": "3",
+        "subdistrictId": "26",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Singimari Pratham Khanda",
+        "districtId": "3",
+        "subdistrictId": "26",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "321730",
+    "records": [
+      {
+        "villageName": "Krishnanagar (P)",
+        "districtId": "13",
+        "subdistrictId": "167",
+        "villageCategory": "Rural"
+      },
+      {
+        "villageName": "Krishnanagar (P)",
+        "districtId": "13",
+        "subdistrictId": "167",
+        "villageCategory": "Rural"
+      }
+    ]
+  },
+  {
+    "lgdCode": "307144N136",
+    "records": [
+      {
+        "villageName": "Uttar Poro",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      },
+      {
+        "villageName": "Uttar Poro",
+        "districtId": "4",
+        "subdistrictId": "30",
+        "villageCategory": "rural"
+      }
+    ]
+  }
+]

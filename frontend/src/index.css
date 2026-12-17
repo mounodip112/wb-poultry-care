@@ -1,0 +1,248 @@
+/* =====================================================
+   WB POULTRY CARE
+   GLOBAL STYLES
+===================================================== */
+
+
+/* =====================================================
+   1. GOOGLE FONT
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* =====================================================
+   2. ROOT VARIABLES
+===================================================== */
+
+:root {
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+
+  color: #f1f5f1;
+
+  background: #061a13;
+
+  font-synthesis: none;
+
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+
+  font-optical-sizing: auto;
+
+  --background: #061a13;
+
+  --background-dark: #04120d;
+
+  --background-card: #102b20;
+
+  --emerald: #19b77a;
+
+  --emerald-light: #53e4ad;
+
+  --gold: #d9c477;
+
+  --text-white: #f1f5f1;
+
+  --text-light: #c1d0c6;
+
+  --text-muted: #91a69a;
+}
+
+
+/* =====================================================
+   3. UNIVERSAL RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =====================================================
+   4. HTML
+===================================================== */
+
+html {
+  scroll-behavior: smooth;
+
+  scroll-padding-top: 100px;
+
+  background: #061a13;
+}
+
+
+/* =====================================================
+   5. BODY
+===================================================== */
+
+body {
+  min-width: 320px;
+
+  min-height: 100vh;
+
+  margin: 0;
+
+  font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+
+  background: #061a13;
+
+  color: #f1f5f1;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   6. REACT ROOT
+===================================================== */
+
+#root {
+  width: 100%;
+
+  min-height: 100vh;
+}
+
+
+/* =====================================================
+   7. LINKS
+===================================================== */
+
+a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+/* =====================================================
+   8. BUTTONS AND FORM ELEMENTS
+===================================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   9. IMAGES
+===================================================== */
+
+img {
+  max-width: 100%;
+
+  display: block;
+}
+
+
+/* =====================================================
+   10. LISTS
+===================================================== */
+
+ul,
+ol {
+  list-style: none;
+}
+
+
+/* =====================================================
+   11. ACCESSIBILITY
+===================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #53e4ad;
+
+  outline-offset: 4px;
+}
+
+
+/* =====================================================
+   12. TEXT SELECTION
+===================================================== */
+
+::selection {
+  background: #19b77a;
+
+  color: #ffffff;
+}
+
+
+/* =====================================================
+   13. SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04120d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #176b49;
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #19b77a;
+}
+
+
+/* =====================================================
+   14. RESPONSIVE GLOBAL SETTINGS
+===================================================== */
+
+@media (max-width: 600px) {
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  body {
+    min-width: 320px;
+  }
+
+}
+
+
+/* =====================================================
+   15. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+}
