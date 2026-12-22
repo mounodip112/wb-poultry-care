@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api/farm-owner/batches";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/farm-owner/batches`;
 
 type Farm = {
   id: number | string;

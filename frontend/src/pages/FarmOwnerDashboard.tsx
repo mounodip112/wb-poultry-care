@@ -169,7 +169,7 @@ export default function FarmOwnerDashboard() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/farm-owner/dashboard",
+          `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/farm-owner/dashboard`,
           {
             method: "GET",
             headers: {
