@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from 'react'
 import {
   MapContainer,
@@ -50,8 +51,34 @@ const ALL_VILLAGES = 'All Villages'
 const ALL_ZONES = 'All Zones'
 
 const MAP_DATA = '/map-data/'
+const VILLAGE_DATA_URL =
+  'https://huggingface.co/datasets/mouno123/wb-poultry-map-data/resolve/main/'
 
-
+const VILLAGE_FILE_NAMES: Record<string, string> = {
+  'North 24 Parganas': '24_Paraganas_North',
+  'South 24 Parganas': '24_Paraganas_South',
+  'Bankura': 'Bankura',
+  'Purba Bardhaman': 'Purba_Bardhaman',
+  'Birbhum': 'Birbhum',
+  'Cooch Behar': 'Coochbehar',
+  'Darjeeling': 'Darjeeling',
+  'Dakshin Dinajpur': 'Dinajpur_Dakshin',
+  'Uttar Dinajpur': 'Dinajpur_Uttar',
+  'Hooghly': 'Hooghly',
+  'Howrah': 'Howrah',
+  'Jalpaiguri': 'Jalpaiguri',
+  'Kolkata': 'Kolkata',
+  'Malda': 'Maldah',
+  'Purba Medinipur': 'Medinipur_East',
+  'Paschim Medinipur': 'Medinipur_West',
+  'Murshidabad': 'Murshidabad',
+  'Nadia': 'Nadia',
+  'Purulia': 'Purulia',
+  'Alipurduar': 'Alipurduar',
+  'Kalimpong': 'Kalimpong',
+  'Jhargram': 'Jhargram',
+  'Paschim Bardhaman': 'Paschim_Bardhaman',
+}
 
 const zoneInformation: {
   id: Zone
@@ -107,7 +134,11 @@ function districtAliases(value: unknown): string[] {
     ['kolkata', 'calcutta'],
     ['malda', 'maldah'],
   ]
-  const group = groups.find((items) => items.some((item) => normalizeName(item) === normalized))
+
+  const group = groups.find((items) =>
+    items.some((item) => normalizeName(item) === normalized),
+  )
+
   return group ? group.map(normalizeName) : [normalized]
 }
 
@@ -120,8 +151,11 @@ function districtNamesMatch(a: unknown, b: unknown): boolean {
 function getProperty(p: Properties, ...keys: string[]): string {
   for (const key of keys) {
     const value = p[key]
-    if (value != null && String(value).trim() !== '') return String(value).trim()
+    if (value != null && String(value).trim() !== '') {
+      return String(value).trim()
+    }
   }
+
   return ''
 }
 
@@ -159,8 +193,6 @@ function getDistrictStyle(
     weight: isSelected ? 3 : 1.4,
     opacity: 1,
     fillColor: '#124b35',
-    // Keep the district fill nearly transparent so it cannot hide
-    // roads, labels, or the selected sub-district highlight.
     fillOpacity: 0.015,
   }
 }
@@ -170,6 +202,7 @@ function getSubdistrictStyle(
   selectedSubdivision = ALL_SUBDIVISIONS,
 ) {
   const properties = feature?.properties as Properties | null | undefined
+
   const isSelected =
     selectedSubdivision !== ALL_SUBDIVISIONS &&
     String(properties?.Subdis_LGD ?? '') === selectedSubdivision
@@ -237,13 +270,19 @@ function MapFocus({
   useEffect(() => {
     let selectedFeature: Feature | undefined
 
-    if (
-      selectedVillage !== ALL_VILLAGES &&
-      villageData
-    ) {
+    if (selectedVillage !== ALL_VILLAGES && villageData) {
       selectedFeature = villageData.features.find((feature) => {
         const p = feature.properties as Properties
-        return getProperty(p, 'Vill_LGD', 'VILL_LGD', 'vill_lgd', 'Village_LGD', 'village_lgd') === selectedVillage
+
+        return getProperty(
+          p,
+          'Vill_LGD',
+          'VILL_LGD',
+          'vill_lgd',
+          'Village_LGD',
+          'village_lgd',
+          'vlcode',
+        ) === selectedVillage
       })
     }
 
@@ -254,7 +293,15 @@ function MapFocus({
     ) {
       selectedFeature = subdivisionData.features.find((feature) => {
         const p = feature.properties as Properties
-        return getProperty(p, 'Subdis_LGD', 'SUBDIS_LGD', 'subdis_lgd', 'Sub_Dist_LGD', 'subdistrict_lgd') === selectedSubdivision
+
+        return getProperty(
+          p,
+          'Subdis_LGD',
+          'SUBDIS_LGD',
+          'subdis_lgd',
+          'Sub_Dist_LGD',
+          'subdistrict_lgd',
+        ) === selectedSubdivision
       })
     }
 
@@ -275,7 +322,12 @@ function MapFocus({
       if (bounds.isValid()) {
         map.fitBounds(bounds, {
           padding: [30, 30],
-          maxZoom: selectedVillage !== ALL_VILLAGES ? 16 : selectedSubdivision !== ALL_SUBDIVISIONS ? 12 : 10,
+          maxZoom:
+            selectedVillage !== ALL_VILLAGES
+              ? 16
+              : selectedSubdivision !== ALL_SUBDIVISIONS
+                ? 12
+                : 10,
           animate: true,
         })
       }
@@ -376,36 +428,37 @@ export default function WestBengalMap() {
 
   /* LOAD DISTRICT BOUNDARIES */
 
-  useEffect(() => {
-    let active = true
+useEffect(() => {
+  let active = true
 
-    async function loadDistrictBoundaries() {
-      try {
-        const response = await fetch(
-          `${MAP_DATA}districts.geojson`,
-        )
+  async function loadDistrictBoundaries() {
+    try {
+      const response = await fetch(
+        `${MAP_DATA}districts/west-bengal-districts.geojson`,
+      )
 
-        if (!response.ok) {
-          throw new Error('District GeoJSON could not be loaded.')
-        }
+      if (!response.ok) {
+        throw new Error('District GeoJSON could not be loaded.')
+      }
 
-        const data: MapCollection = await response.json()
+      const data: MapCollection = await response.json()
 
-        if (active) setDistrictData(data)
-      } catch (err) {
-        console.error(err)
-        if (active) {
-          setError('District boundary file could not be loaded.')
-        }
+      if (active) setDistrictData(data)
+    } catch (err) {
+      console.error(err)
+
+      if (active) {
+        setError('District boundary file could not be loaded.')
       }
     }
+  }
 
-    loadDistrictBoundaries()
+  loadDistrictBoundaries()
 
-    return () => {
-      active = false
-    }
-  }, [])
+  return () => {
+    active = false
+  }
+}, [])
 
   /* LOAD LGD DISTRICTS */
 
@@ -415,6 +468,7 @@ export default function WestBengalMap() {
     async function loadDistricts() {
       try {
         setLoadingDistricts(true)
+
         const data = await getWestBengalDistricts()
 
         if (active) {
@@ -426,6 +480,7 @@ export default function WestBengalMap() {
         }
       } catch (err) {
         console.error(err)
+
         if (active) {
           setError('Could not load the official district list.')
         }
@@ -487,6 +542,7 @@ export default function WestBengalMap() {
         )
       } catch (err) {
         console.error(err)
+
         if (active) {
           setError('Could not load sub-district or block records.')
         }
@@ -529,16 +585,24 @@ export default function WestBengalMap() {
 
         const data: MapCollection = await response.json()
 
-        // The LGD API mirror and the supplied GeoJSON may use
-        // different district codes for the same named district.
-        // Prefer the official code, but fall back to the district name
-        // so valid boundaries are not silently filtered out.
         const filtered = data.features.filter((feature) => {
           const p = feature.properties as Properties
-          const codeMatches = String(p.Dist_LGD ?? '').trim() ===
+
+          const codeMatches =
+            String(p.Dist_LGD ?? '').trim() ===
             String(selectedDistrictRecord.code).trim()
-          const nameMatches = districtNamesMatch(getProperty(p, 'District', 'DISTRICT', 'district', 'NAME_2', 'name'),
-            selectedDistrictRecord.name)
+
+          const nameMatches = districtNamesMatch(
+            getProperty(
+              p,
+              'District',
+              'DISTRICT',
+              'district',
+              'NAME_2',
+              'name',
+            ),
+            selectedDistrictRecord.name,
+          )
 
           return codeMatches || nameMatches
         })
@@ -551,6 +615,7 @@ export default function WestBengalMap() {
         }
       } catch (err) {
         console.error(err)
+
         if (active) {
           setError('Sub-district boundary file could not be loaded.')
         }
@@ -579,41 +644,45 @@ export default function WestBengalMap() {
     async function loadVillages() {
       try {
         setLoadingBoundaries(true)
+        setError('')
 
-        const response = await fetch(
-          `${MAP_DATA}villages.geojson`,
-        )
+        const districtFileName =
+          VILLAGE_FILE_NAMES[selectedDistrictRecord!.name]
 
+        if (!districtFileName) {
+          throw new Error(
+            `No village GeoJSON file mapping found for ${selectedDistrictRecord!.name}.`,
+          )
+        }
+
+
+const response = await fetch(
+  `${VILLAGE_DATA_URL}${districtFileName}.geojson`,
+)
         if (!response.ok) {
-          throw new Error('Village GeoJSON could not be loaded.')
+          throw new Error(
+            `Village GeoJSON could not be loaded for ${selectedDistrictRecord!.name}.`,
+          )
         }
 
         const data: MapCollection = await response.json()
 
-        // Match by district code OR district name. The supplied
-        // village GeoJSON identifies Murshidabad as LGD 333, while
-        // the current API mirror can return a different code (e.g. 319).
-        // Name fallback keeps the village list usable without inventing codes.
-        const filtered = data.features.filter((feature) => {
-          const p = feature.properties as Properties
-          const codeMatches = String(p.Dist_LGD ?? '').trim() ===
-            String(selectedDistrictRecord!.code).trim()
-          const nameMatches = districtNamesMatch(getProperty(p, 'District', 'DISTRICT', 'district', 'NAME_2', 'name'),
-            selectedDistrictRecord!.name)
-
-          return codeMatches || nameMatches
-        })
-
+        // Each generated file already contains only one district.
+        // The source dataset uses fields such as village, vlcode,
+        // subdistric and district, rather than LGD field names.
         if (active) {
-          setVillageData({
-            type: 'FeatureCollection',
-            features: filtered,
-          })
+          setVillageData(data)
         }
       } catch (err) {
         console.error(err)
+
         if (active) {
-          setError('Village boundary file could not be loaded.')
+          setVillageData(null)
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Village boundary file could not be loaded.',
+          )
         }
       } finally {
         if (active) setLoadingBoundaries(false)
@@ -636,13 +705,28 @@ export default function WestBengalMap() {
       const p = feature.properties as Properties
 
       if (selectedSubdivision !== ALL_SUBDIVISIONS) {
-        const selectedSubdistrictName = selectedSubdivisionRecord?.name ?? ''
-        const codeMatches = getProperty(p, 'Subdis_LGD', 'SUBDIS_LGD', 'subdis_lgd', 'Sub_Dist_LGD', 'subdistrict_lgd').trim() ===
-          String(selectedSubdivision).trim()
-        const nameMatches = selectedSubdistrictName.length > 0 &&
-          normalizeName(getProperty(p, 'Sub_dist', 'SUB_DIST', 'Subdistrict', 'subdistrict', 'NAME_3')) === normalizeName(selectedSubdistrictName)
+        const selectedSubdistrictName =
+          selectedSubdivisionRecord?.name ?? ''
 
-        if (!codeMatches && !nameMatches) return false
+        // The village dataset uses SOI sub-district names.
+        // Its Subdis_code is not assumed to be an LGD code.
+        const villageSubdistrictName = getProperty(
+          p,
+          'Subdis_name',
+          'subdistric',
+          'Sub_dist',
+          'SUB_DIST',
+          'Subdistrict',
+          'subdistrict',
+          'NAME_3',
+        )
+
+        const nameMatches =
+          selectedSubdistrictName.length > 0 &&
+          normalizeName(villageSubdistrictName) ===
+            normalizeName(selectedSubdistrictName)
+
+        if (!nameMatches) return false
       }
 
       return true
@@ -652,8 +736,29 @@ export default function WestBengalMap() {
 
     filtered.forEach((feature) => {
       const p = feature.properties as Properties
-      const code = getProperty(p, 'Vill_LGD', 'VILL_LGD', 'vill_lgd', 'Village_LGD', 'village_lgd')
-      const name = getProperty(p, 'Vill_name', 'VILL_NAME', 'village_name', 'Village', 'NAME_4', 'name')
+
+      // vlcode is the source dataset's village identifier.
+      // It is not verified as an official LGD village code.
+      const code = getProperty(
+        p,
+        'Vill_LGD',
+        'VILL_LGD',
+        'vill_lgd',
+        'Village_LGD',
+        'village_lgd',
+        'vlcode',
+      )
+
+      const name = getProperty(
+        p,
+        'Vill_name',
+        'VILL_NAME',
+        'village_name',
+        'Village',
+        'NAME_4',
+        'village',
+        'name',
+      )
 
       if (code && name) unique.set(code, name)
     })
@@ -675,7 +780,16 @@ export default function WestBengalMap() {
 
     const features = villageData.features.filter((feature) => {
       const p = feature.properties as Properties
-      return getProperty(p, 'Vill_LGD', 'VILL_LGD', 'vill_lgd', 'Village_LGD', 'village_lgd') === selectedVillage
+
+      return getProperty(
+        p,
+        'Vill_LGD',
+        'VILL_LGD',
+        'vill_lgd',
+        'Village_LGD',
+        'village_lgd',
+        'vlcode',
+      ) === selectedVillage
     })
 
     return {
@@ -685,20 +799,35 @@ export default function WestBengalMap() {
   }, [villageData, selectedVillage])
 
   /* SHOW VILLAGE BOUNDARIES FOR THE CURRENT SUB-DISTRICT */
+
   const visibleVillageData = useMemo(() => {
     if (!villageData) return null
 
     const features = villageData.features.filter((feature) => {
       const p = feature.properties as Properties
+
       if (selectedSubdivision === ALL_SUBDIVISIONS) return true
 
-      const selectedSubdistrictName = selectedSubdivisionRecord?.name ?? ''
-      const codeMatches = getProperty(p, 'Subdis_LGD', 'SUBDIS_LGD', 'subdis_lgd', 'Sub_Dist_LGD', 'subdistrict_lgd').trim() ===
-        String(selectedSubdivision).trim()
-      const nameMatches = selectedSubdistrictName.length > 0 &&
-        normalizeName(getProperty(p, 'Sub_dist', 'SUB_DIST', 'Subdistrict', 'subdistrict', 'NAME_3')) === normalizeName(selectedSubdistrictName)
+      const selectedSubdistrictName =
+        selectedSubdivisionRecord?.name ?? ''
 
-      return codeMatches || nameMatches
+      const villageSubdistrictName = getProperty(
+        p,
+        'Subdis_name',
+        'subdistric',
+        'Sub_dist',
+        'SUB_DIST',
+        'Subdistrict',
+        'subdistrict',
+        'NAME_3',
+      )
+
+      const nameMatches =
+        selectedSubdistrictName.length > 0 &&
+        normalizeName(villageSubdistrictName) ===
+          normalizeName(selectedSubdistrictName)
+
+      return nameMatches
     })
 
     return {
@@ -708,46 +837,79 @@ export default function WestBengalMap() {
   }, [villageData, selectedSubdivision, selectedSubdivisionRecord])
 
   /* LOAD REAL FARMS AND LATEST MONITORING DATA */
+
   useEffect(() => {
     let active = true
+
     async function loadFarms() {
       try {
         setLoadingFarms(true)
+
         const token = localStorage.getItem('wbpc_token')
-        const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-        const response = await fetch(`${apiBase}/api/admin/map-farms`, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        })
+        const apiBase =
+          import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
+        const response = await fetch(
+          `${apiBase}/api/admin/map-farms`,
+          {
+            headers: token
+              ? { Authorization: `Bearer ${token}` }
+              : {},
+          },
+        )
+
         const result = await response.json()
-        if (!response.ok) throw new Error(result.message || 'Could not load farms')
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Could not load farms')
+        }
+
         const rows = result.farms || result.data || []
+
         const mapped: FarmMarker[] = rows
-          .filter((f: any) => f.latitude != null && f.longitude != null)
+          .filter(
+            (f: any) =>
+              f.latitude != null && f.longitude != null,
+          )
           .map((f: any) => ({
             id: Number(f.id),
             name: f.farmName || f.farm_name || 'Registered Farm',
             district: f.district || 'Unknown District',
-            position: [Number(f.latitude), Number(f.longitude)],
+            position: [
+              Number(f.latitude),
+              Number(f.longitude),
+            ],
             zone: (f.zone || 'yellow') as Zone,
             ownerName: f.ownerName || f.owner_name || 'Unknown Owner',
             mobile: f.mobile || '',
             village: f.villageName || f.village_name || '',
-            subdistrict: f.subdistrictName || f.subdistrict_name || '',
+            subdistrict:
+              f.subdistrictName || f.subdistrict_name || '',
             block: f.blockName || f.block_name || '',
             address: f.address || '',
-            latestReading: f.latestReading || f.latest_reading || null,
-            latestReport: f.latestReport || f.latest_report || null,
+            latestReading:
+              f.latestReading || f.latest_reading || null,
+            latestReport:
+              f.latestReport || f.latest_report || null,
           }))
+
         if (active) setFarms(mapped)
       } catch (err) {
         console.error(err)
-        if (active) setError('Could not load registered farm map data.')
+
+        if (active) {
+          setError('Could not load registered farm map data.')
+        }
       } finally {
         if (active) setLoadingFarms(false)
       }
     }
+
     loadFarms()
-    return () => { active = false }
+
+    return () => {
+      active = false
+    }
   }, [])
 
   /* FILTER REAL FARMS */
@@ -758,8 +920,7 @@ export default function WestBengalMap() {
     if (selectedDistrict !== ALL_DISTRICTS) {
       filtered = filtered.filter(
         (farm) =>
-          normalizeName(farm.district) ===
-          normalizeName(selectedDistrict),
+          districtNamesMatch(farm.district, selectedDistrict),
       )
     }
 
@@ -815,6 +976,7 @@ export default function WestBengalMap() {
     layer.on({
       mouseover: (event) => {
         const target = event.target as L.Path
+
         target.setStyle({
           color: '#72ffd0',
           fillColor: '#1c9b70',
@@ -824,12 +986,14 @@ export default function WestBengalMap() {
       },
       mouseout: (event) => {
         const target = event.target as L.Path
-        target.setStyle(getDistrictStyle(feature, selectedDistrict))
+
+        target.setStyle(
+          getDistrictStyle(feature, selectedDistrict),
+        )
       },
       click: () => {
         const match = districtOptions.find(
-          (item) =>
-            districtNamesMatch(item.name, name),
+          (item) => districtNamesMatch(item.name, name),
         )
 
         if (match) handleDistrictChange(match.name)
@@ -848,9 +1012,16 @@ export default function WestBengalMap() {
       className: 'wb-map-tooltip',
     })
 
-    // A sub-district can also be selected directly from the map.
     layer.on('click', () => {
-      const code = getProperty(p, 'Subdis_LGD', 'SUBDIS_LGD', 'subdis_lgd', 'Sub_Dist_LGD', 'subdistrict_lgd')
+      const code = getProperty(
+        p,
+        'Subdis_LGD',
+        'SUBDIS_LGD',
+        'subdis_lgd',
+        'Sub_Dist_LGD',
+        'subdistrict_lgd',
+      )
+
       if (code) handleSubdivisionChange(code)
     })
   }
@@ -859,7 +1030,18 @@ export default function WestBengalMap() {
 
   function onEachVillage(feature: Feature, layer: L.Layer) {
     const p = feature.properties as Properties
-    const name = getProperty(p, 'Vill_name', 'VILL_NAME', 'village_name', 'Village', 'NAME_4', 'name') || 'Village'
+
+    const name =
+      getProperty(
+        p,
+        'Vill_name',
+        'VILL_NAME',
+        'village_name',
+        'Village',
+        'NAME_4',
+        'village',
+        'name',
+      ) || 'Village'
 
     layer.bindTooltip(name, {
       sticky: true,
@@ -868,12 +1050,39 @@ export default function WestBengalMap() {
 
     // Clicking a village selects it, highlights its polygon and focuses it.
     layer.on('click', () => {
-      const villageCode = getProperty(p, 'Vill_LGD', 'VILL_LGD', 'vill_lgd', 'Village_LGD', 'village_lgd')
-      const subdistrictCode = getProperty(p, 'Subdis_LGD', 'SUBDIS_LGD', 'subdis_lgd', 'Sub_Dist_LGD', 'subdistrict_lgd')
+      const villageCode = getProperty(
+        p,
+        'Vill_LGD',
+        'VILL_LGD',
+        'vill_lgd',
+        'Village_LGD',
+        'village_lgd',
+        'vlcode',
+      )
 
-      if (subdistrictCode) {
-        setSelectedSubdivision(subdistrictCode)
+      const villageSubdistrictName = getProperty(
+        p,
+        'Subdis_name',
+        'subdistric',
+        'Sub_dist',
+        'SUB_DIST',
+        'Subdistrict',
+        'subdistrict',
+        'NAME_3',
+      )
+
+      // Match the source sub-district name with the LGD dropdown list.
+      // Do not use the source Subdis_code as an LGD code.
+      const matchingSubdistrict = subdivisionOptions.find(
+        (item) =>
+          normalizeName(item.name) ===
+          normalizeName(villageSubdistrictName),
+      )
+
+      if (matchingSubdistrict) {
+        setSelectedSubdivision(matchingSubdistrict.code)
       }
+
       if (villageCode) {
         setSelectedVillage(villageCode)
       }
@@ -1126,7 +1335,7 @@ export default function WestBengalMap() {
 
         {selectedVillage !== ALL_VILLAGES && (
           <>
-            {' '}Village code:{' '}
+            {' '}Village source code:{' '}
             <strong>{selectedVillage}</strong>.
           </>
         )}
@@ -1182,8 +1391,6 @@ export default function WestBengalMap() {
           {subdivisionData && (
             <GeoJSON
               key={`subdistrict-${selectedDistrict}-${selectedSubdivision}`}
-              // Keep every sub-district boundary visible. The style function
-              // highlights only the selected sub-district.
               data={subdivisionData}
               style={(feature) =>
                 getSubdistrictStyle(feature as Feature, selectedSubdivision)
@@ -1192,7 +1399,7 @@ export default function WestBengalMap() {
             />
           )}
 
-          {/* VILLAGE BOUNDARIES: all villages in the current district / sub-district */}
+          {/* VILLAGE BOUNDARIES */}
 
           {visibleVillageData && visibleVillageData.features.length > 0 && (
             <GeoJSON
@@ -1203,7 +1410,7 @@ export default function WestBengalMap() {
             />
           )}
 
-          {/* SELECTED VILLAGE: stronger outline above the village network */}
+          {/* SELECTED VILLAGE */}
 
           {selectedVillageData && selectedVillageData.features.length > 0 && (
             <GeoJSON
@@ -1214,7 +1421,7 @@ export default function WestBengalMap() {
             />
           )}
 
-          {/* DEMONSTRATION FARM MARKERS */}
+          {/* REGISTERED FARM MARKERS */}
 
           {filteredFarms.map((farm) => (
             <CircleMarker
@@ -1234,23 +1441,75 @@ export default function WestBengalMap() {
                   <span>Owner: {farm.ownerName}</span>
                   <span>Mobile: {farm.mobile || 'Not available'}</span>
                   <span>District: {farm.district}</span>
-                  {farm.village && <span>Village: {farm.village}</span>}
-                  {farm.subdistrict && <span>Sub-district: {farm.subdistrict}</span>}
-                  {farm.block && <span>Block: {farm.block}</span>}
-                  {farm.address && <span>Address: {farm.address}</span>}
-                  <span>Condition zone: {farm.zone.toUpperCase()}</span>
-                  {farm.latestReading && <div style={{marginTop:8}}>
-                    <strong>Latest Environmental Reading</strong>
-                    {(['temperature_c','humidity_percent','ammonia_ppm','carbon_dioxide_ppm','methane_ppm','average_weight_kg'] as const).map((key) =>
-                      farm.latestReading?.[key] != null ? <span key={key}>{key.replace(/_/g,' ')}: {String(farm.latestReading[key])}</span> : null
-                    )}
-                  </div>}
-                  {farm.latestReport && <div style={{marginTop:8}}>
-                    <strong>Latest Monitoring Report</strong>
-                    {(['report_date','bird_age_days','dead_birds','growth_score','condition_score','zone_score','notes'] as const).map((key) =>
-                      farm.latestReport?.[key] != null ? <span key={key}>{key.replace(/_/g,' ')}: {String(farm.latestReport[key])}</span> : null
-                    )}
-                  </div>}
+
+                  {farm.village && (
+                    <span>Village: {farm.village}</span>
+                  )}
+
+                  {farm.subdistrict && (
+                    <span>Sub-district: {farm.subdistrict}</span>
+                  )}
+
+                  {farm.block && (
+                    <span>Block: {farm.block}</span>
+                  )}
+
+                  {farm.address && (
+                    <span>Address: {farm.address}</span>
+                  )}
+
+                  <span>
+                    Condition zone: {farm.zone.toUpperCase()}
+                  </span>
+
+                  {farm.latestReading && (
+                    <div style={{ marginTop: 8 }}>
+                      <strong>Latest Environmental Reading</strong>
+
+                      {(
+                        [
+                          'temperature_c',
+                          'humidity_percent',
+                          'ammonia_ppm',
+                          'carbon_dioxide_ppm',
+                          'methane_ppm',
+                          'average_weight_kg',
+                        ] as const
+                      ).map((key) =>
+                        farm.latestReading?.[key] != null ? (
+                          <span key={key}>
+                            {key.replace(/_/g, ' ')}:{' '}
+                            {String(farm.latestReading[key])}
+                          </span>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
+
+                  {farm.latestReport && (
+                    <div style={{ marginTop: 8 }}>
+                      <strong>Latest Monitoring Report</strong>
+
+                      {(
+                        [
+                          'report_date',
+                          'bird_age_days',
+                          'dead_birds',
+                          'growth_score',
+                          'condition_score',
+                          'zone_score',
+                          'notes',
+                        ] as const
+                      ).map((key) =>
+                        farm.latestReport?.[key] != null ? (
+                          <span key={key}>
+                            {key.replace(/_/g, ' ')}:{' '}
+                            {String(farm.latestReport[key])}
+                          </span>
+                        ) : null,
+                      )}
+                    </div>
+                  )}
                 </div>
               </Popup>
             </CircleMarker>
@@ -1279,11 +1538,14 @@ export default function WestBengalMap() {
       <p className="wb-map-disclaimer">
         Farm markers show registered farms with saved GPS coordinates and latest monitoring data when available.
         Administrative boundary data is loaded from the GeoJSON
-        files in public/map-data. Village and sub-district boundaries are displayed using the supplied
-        LGD-coded GeoJSON. The block dropdown is an administrative list only;
+        files in public/map-data. Village boundaries are loaded from the
+        selected district's village GeoJSON file. Village identifiers use
+        the source dataset's vlcode field and are not verified official LGD
+        village codes. The block dropdown is an administrative list only;
         block boundary lines require a separate blocks.geojson file and are
-        not fabricated from sub-district boundaries. Block selection is currently
-        a list filter only; the available block lookup is district-scoped.
+        not fabricated from sub-district boundaries. Block selection is
+        currently a list filter only; the available block lookup is
+        district-scoped.
       </p>
     </div>
   )
